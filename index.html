@@ -417,6 +417,12 @@ footer{border-top:1.5px solid var(--ink);padding:44px var(--pad) 30px}
 .bsec h1 .nw{white-space:nowrap}
 .bsec .swap{margin-left:.08em}
 .bsec .swap .strike:after{left:0}
+.bsec .swap .strike{animation:swapStrike 6.5s infinite}
+.bsec .swap .strike:after{animation:swapLine 6.5s infinite cubic-bezier(.6,0,.2,1)}
+.bsec .swap em{animation:swapEm 6.5s infinite cubic-bezier(.2,.8,.2,1)}
+@keyframes swapStrike{0%,29%{opacity:1;transform:none;filter:none}36%,88%{opacity:0;transform:translateY(-.3em);filter:blur(4px)}95%,100%{opacity:1;transform:none;filter:none}}
+@keyframes swapLine{0%,9%{width:0}23%,36%{width:104%}37%,100%{width:0}}
+@keyframes swapEm{0%,36%{opacity:0;transform:translateY(.35em)}45%,80%{opacity:1;transform:none}87%{opacity:0;transform:translateY(-.3em)}88%,100%{opacity:0;transform:translateY(.35em)}}
 @media(max-width:900px){.bsec{grid-template-columns:1fr}.b-art{min-height:430px}.b-pillars{grid-template-columns:1fr}.b-pillars div{border-right:0;border-bottom:1px solid #2A2D35}.b-end{flex-direction:column;align-items:flex-start;gap:6px}}
 @media(prefers-reduced-motion:reduce){.strike:after{animation:none;width:104%}.bsec h1 em{animation:none;opacity:1;transform:none}.b-art .fall{animation:none}}
 
@@ -966,7 +972,7 @@ function renderHero(i){heroIdx=i;const a=byId(FEATURED[i]);
   $('#heroArtist').onclick=()=>location.hash='artist-'+a.id;
   $$('.three button').forEach((b,k)=>b.classList.toggle('cur',k===i));}
 
-function renderBrand(){const el=$('#brandArt');if(!el)return;const P=[[17,'6%','7%',128,-5],[23,'38%','3%',128,4],[3,'70%','9%',124,-3],[21,'9%','47%',124,3],[1,'40%','44%',126,-4],[20,'71%','50%',122,5]];
+function renderBrand(){const el=$('#brandArt');if(!el)return;const P=[[1,'10%','19%',240,-4],[17,'52%','26%',228,5]];
   const mob=window.innerWidth<760,k=mob?.72:1;
   el.innerHTML=P.map(([id,l,t,w,r],i)=>{const a=byId(id);return `<a class="fall" href="#work-${a.id}" tabindex="-1" style="left:${l};top:${t};width:${Math.round(w*k)}px;aspect-ratio:${a.ratio};--r:${r}deg;--r0:${r*3}deg;animation-delay:${.25+i*.14}s"><img src="${a.img}" alt=""><small>〈${a.title}〉 ${won(a.orig)}</small></a>`}).join('')+'<div class="floor"><span>AFTER THE CRITIQUE · 과제전 이후</span></div>';}
 function renderHome(){renderBrand();['#toArtists'].forEach(q=>$(q).onclick=()=>{const t=$('#heroStart');window.scrollTo({top:t.getBoundingClientRect().top+scrollY-($('#top').offsetHeight||0),behavior:'smooth'});});
